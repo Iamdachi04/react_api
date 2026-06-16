@@ -1,14 +1,10 @@
-import './App.css'
+import { Routes, Route } from "react-router-dom"
+import HomePage from "./pages/HomePage.jsx"
 
-function App() {
-
+export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/movie/:id" element={<MoviePage />} />
     </Routes>
   )
 }
-
-export default App
-
