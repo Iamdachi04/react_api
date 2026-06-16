@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { setMovies } from "../store/moviesSlice.jsx"
+import { setMovies, setSelectedMovie } from "../store/moviesSlice.jsx"
+import { useNavigate } from "react-router-dom"
 import MovieCard from "../MovieCard.jsx"
 import "../App.css"
 
@@ -10,6 +11,7 @@ const TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlYWRiNWVjZTljNzI5Y2RhNmYwY2I3Mzgy
 export default function HomePage() {
   const dispatch = useDispatch()
   const movies = useSelector((state) => state.movies.list)
+  const navigate = useNavigate()
   // initially happens , on the mounting phase , that is why theere is a [] here on the useeffect
   useEffect(() => {
     fetch("https://api.themoviedb.org/3/movie/popular", {
@@ -22,6 +24,11 @@ export default function HomePage() {
       .then((data) => dispatch(setMovies(data.results)))
   }, [])
 
+  const handleClick = (movie) => {
+    dispatch(setSelectedMovie(movie))
+    navigate(`/movie/${movie.id}`)
+  }
+
   return (
     <div className="app">
       <header className="header">
@@ -30,7 +37,9 @@ export default function HomePage() {
       <main>
         <div className="grid">
           {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+             <div key={movie.id} onClick={() => handleClick(movie)}>
+              <MovieCard movie={movie} />
+            </div>
           ))}
         </div>
       </main>

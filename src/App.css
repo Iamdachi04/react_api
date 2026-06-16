@@ -40,3 +40,37 @@
 .read-the-docs {
   color: #888;
 }
+
+
+
+.grid > div {
+  cursor: pointer;
+}
+
+.back-btn {
+  margin: 24px 0;
+  padding: 10px 20px;
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.movie-detail {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 20px 0;
+}
+.movie-detail img {
+  width: 300px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
